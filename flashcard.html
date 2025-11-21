@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .flashcard {
+            width: 300px;
+            height: 180px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .flashcard:hover {
+            background: #f0f0f0;
+        }
+
+        #buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005fcc;
+        }
+
+        #addCardSection {
+            margin-top: 40px;
+            width: 300px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        #addCardBtn {
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Flashcard App</h1>
+
+    <div id="flashcard" class="flashcard">Click to show answer</div>
+
+    <div id="buttons">
+        <button onclick="prevCard()">Previous</button>
+        <button onclick="nextCard()">Next</button>
+    </div>
+
+    <div id="addCardSection">
+        <h3>Add New Flashcard</h3>
+        <input type="text" id="questionInput" placeholder="Question">
+        <textarea id="answerInput" placeholder="Answer"></textarea>
+        <button id="addCardBtn" onclick="addFlashcard()">Add Flashcard</button>
+    </div>
+
+    <script>
+        let flashcards = [
+            { question: "What is HTML?", answer: "A markup language for creating web pages." },
+            { question: "What is CSS?", answer: "A style sheet language used for designing websites." },
+            { question: "What is JavaScript?", answer: "A programming language used for interactive web content." }
+        ];
+
+        let index = 0;
+        let showAnswer = false;
+
+        const flashcardElem = document.getElementById("flashcard");
+
+        function renderCard() {
+            flashcardElem.textContent = showAnswer ?
+                flashcards[index].answer :
+                flashcards[index].question;
+        }
+
+        flashcardElem.addEventListener("click", () => {
+            showAnswer = !showAnswer;
+            renderCard();
+        });
+
+        function nextCard() {
+            index = (index + 1) % flashcards.length;
+            showAnswer = false;
+            renderCard();
+        }
+
+        function prevCard() {
+            index = (index - 1 + flashcards.length) % flashcards.length;
+            showAnswer = false;
+            renderCard();
+        }
+
+        function addFlashcard() {
+            const question = document.getElementById("questionInput").value;
+            const answer = document.getElementById("answerInput").value;
+
+            if (question.trim() === "" || answer.trim() === "") {
+                alert("Please enter both question and answer");
+                return;
+            }
+
+            flashcards.push({ question, answer });
+            document.getElementById("questionInput").value = "";
+            document.getElementById("answerInput").value = "";
+            alert("Flashcard added!");
+        }
+
+        renderCard();
+    </script>
+
+</body>
+</html>
